@@ -1,25 +1,7 @@
-<!doctype html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self';">
-  <title>NEXUS Browser</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <header class="chrome">
-    <div class="brand"><span class="logo">N</span><span>NEXUS</span><span class="sub">BROWSER</span></div>
-    <div class="controls">
-      <button id="back" title="Atrás" aria-label="Atrás">←</button>
-      <button id="forward" title="Adelante" aria-label="Adelante">→</button>
-      <button id="reload" title="Recargar" aria-label="Recargar">↻</button>
-      <button id="home" title="Inicio" aria-label="Inicio">⌂</button>
-      <form id="addressForm"><span class="lock">◈</span><input id="address" autocomplete="off" spellcheck="false" placeholder="Buscar en Internet o escribir una dirección"><button class="go" type="submit">Ir</button></form>
-      <button id="newTab" class="new" title="Nueva pestaña">＋</button>
-    </div>
-    <div class="status"><span class="dot"></span><span id="statusText">Listo</span></div>
-  </header>
-  <script src="renderer.js"></script>
-</body>
-</html>
+<!doctype html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'"><title>NEXUS Browser</title><link rel="stylesheet" href="styles.css"></head><body>
+<header><div class="tabbar"><div class="brand"><b class="logo">N</b> NEXUS</div><div id="tabs" class="tabs"></div><button id="new" title="Nueva pestaña">＋</button><select id="profiles" aria-label="Perfil"></select><button id="addProfile" title="Crear perfil">＋ Perfil</button></div>
+<div class="toolbar"><button id="back" title="Atrás">←</button><button id="forward" title="Adelante">→</button><button id="reload" title="Recargar">↻</button><button id="home" title="Inicio">⌂</button><form id="addressForm"><span id="scheme">WEB</span><input id="address" placeholder="Buscar o escribir dirección" autocomplete="off" spellcheck="false"><button type="submit">Ir</button></form><button id="favorite" title="Guardar favorito">☆</button><button data-panel="favorites">Favoritos</button><button data-panel="history">Historial</button><button data-panel="downloads">Descargas</button><button data-panel="privacy" class="accent">Privacidad</button></div></header>
+<main id="panel" hidden><div class="panelhead"><div><small>NEXUS / 2.0</small><h1 id="panelTitle"></h1></div><button id="closePanel">Cerrar ×</button></div><p id="notice" role="status"></p><section id="list"></section>
+<section id="privacy" hidden><div class="card"><h2>Protección equilibrada</h2><label><input type="checkbox" id="tracking"> Bloquear dominios de rastreo conocidos</label><p id="blocked"></p><p>Lista básica de rastreadores; puede no detectar todos los métodos de seguimiento.</p></div><div class="card"><h2>Proxy del perfil</h2><form id="proxyForm"><label for="proxy">Dirección HTTP, HTTPS o SOCKS5</label><input id="proxy" placeholder="socks5://127.0.0.1:1080"><button type="submit">Aplicar</button><button type="button" id="proxyReset">Usar sistema</button></form><p>Sin VPN incluida. No se garantiza ocultación de IP ni anonimato.</p></div><div class="card"><h2>Datos y permisos</h2><p>Cookies y almacenamiento web en memoria, separados por perfil. Se eliminan al cerrar. El historial de esta sesión también desaparece; los favoritos y ajustes se conservan. Las solicitudes de permisos se deniegan de forma predeterminada.</p><button id="clear">Limpiar datos del perfil ahora</button></div></section>
+<section id="profile" hidden class="card"><form id="profileForm"><label for="profileName">Nombre del nuevo perfil</label><input id="profileName" required maxlength="50" placeholder="Trabajo"><button type="submit">Crear perfil</button></form><p>Cada perfil tiene su propia sesión y favoritos.</p></section>
+</main><div id="error" hidden></div><script src="renderer.js"></script></body></html>

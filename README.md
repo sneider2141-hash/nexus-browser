@@ -1,25 +1,11 @@
-# NEXUS Browser
+# NEXUS Browser 2.0 — Windows 11
+Navegador experimental basado en Electron/Chromium. Pestañas múltiples y perfiles separados, favoritos persistentes, historial y descargas de la sesión, configuración de proxy por perfil y bloqueo básico de rastreadores.
 
-A desktop browser starter built with Electron for Windows 10/11.
+## Ejecutar
+Node.js 22.12+ y Windows x64. npm install; npm test; npm run smoke; npm start.
+npm run dist genera el instalador NSIS en dist/. GitHub Actions ejecuta pruebas de política, prueba de arranque y aislamiento con servidor local, compila y publica el artefacto ZIP.
 
-## Requirements
-- Node.js 20 LTS or newer
-- Windows 10/11 (64-bit)
-
-## Run locally
-```powershell
-npm install
-npm start
-```
-
-## Build Windows installer
-```powershell
-npm run dist
-```
-The installer is generated in `dist/`.
-
-## Security
-The application UI runs with context isolation, sandboxing and Node integration disabled. Website content is isolated in Electron BrowserViews and communicates with the app only through a narrow IPC interface. Do not disable Windows Defender or your antivirus to build or run this project.
-
-## Current scope
-This is an initial MVP: one browser window, address/search bar, back, forward, reload, home and new-tab support. It is not yet a full replacement for Chrome/Edge and does not include sync, extensions or password storage.
+## Privacidad y seguridad
+Las sesiones de cada perfil usan particiones en memoria (sin persist:), caché desactivada y limpieza al cerrar normalmente. El historial y la lista de descargas son temporales; archivos descargados, favoritos y ajustes permanecen. No garantiza borrado de rastros del sistema (memoria virtual, DNS, archivos descargados, etc.). Permisos web denegados por defecto. No se falsifica la huella digital; no incluye VPN ni garantiza anonimato. El proxy externo puede observar tráfico y no cubre necesariamente todos los protocolos. Lista de rastreo pequeña, no exhaustiva.
+Las páginas remotas se ejecutan en WebContentsView sin preload, Node, webview ni acceso a IPC; interfaz local con CSP y validación de origen IPC. Solo HTTP/HTTPS y sin aceptación custom de certificados inválidos. Electron requiere actualizaciones periódicas; no es una auditoría de seguridad completa.
+Instalador experimental sin firma digital; no desactive el antivirus. No usar para datos sensibles hasta revisar las dependencias y validar seguridad.

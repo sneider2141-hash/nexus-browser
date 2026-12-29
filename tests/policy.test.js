@@ -1,0 +1,4 @@
+const test=require('node:test');const assert=require('node:assert/strict');const p=require('../src/policy');
+test('navigation protocols and search',()=>{assert.equal(p.normalize('example.com'),'https://example.com/');assert.equal(p.normalize('javascript:alert(1)'),null);assert.equal(p.normalize('file:///C:/secret'),null);assert.equal(p.httpUrl('https://u:p@example.com'),null);assert.match(p.normalize('hello world'),/hello%20world/);});
+test('tracker domains only',()=>{assert.equal(p.tracker('https://a.doubleclick.net/x'),true);assert.equal(p.tracker('https://doubleclick.net.example.com'),false);});
+test('proxy validation',()=>{assert.equal(p.proxyRule('socks5://127.0.0.1:1080'),'socks5://127.0.0.1:1080');assert.throws(()=>p.proxyRule('http://user:pass@host:80'));assert.throws(()=>p.proxyRule('http://host:99999'));});

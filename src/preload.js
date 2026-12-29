@@ -1,14 +1,5 @@
-const { contextBridge, ipcRenderer } = require('electron');
-
-contextBridge.exposeInMainWorld('nexus', {
-  navigate: (url) => ipcRenderer.invoke('browser:navigate', url),
-  back: () => ipcRenderer.invoke('browser:back'),
-  forward: () => ipcRenderer.invoke('browser:forward'),
-  reload: () => ipcRenderer.invoke('browser:reload'),
-  home: () => ipcRenderer.invoke('browser:home'),
-  newTab: () => ipcRenderer.invoke('browser:new-tab'),
-  onState: (callback) => {
-    if (typeof callback !== 'function') return;
-    ipcRenderer.on('browser:state', (_event, state) => callback(state));
-  }
-});
+const {contextBridge,ipcRenderer}=require('electron');
+const commands=['state','new','activate','close','navigate','home','back','forward','reload','panel','profile','create-profile','favorite','remove-favorite','tracking','proxy','clear'];
+const api={};for(const c of commands)api[c]=(v)=>ipcRenderer.invoke('nexus:'+c,v);
+api.onState=fn=>{if(typeof fn==='function')ipcRenderer.on('nexus:state',(_e,s)=>fn(s));};
+contextBridge.exposeInMainWorld('nexus',api);

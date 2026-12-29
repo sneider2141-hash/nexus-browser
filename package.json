@@ -1,17 +1,19 @@
 {
   "name": "nexus-browser",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "NEXUS Browser for Windows",
   "main": "src/main.js",
   "author": "NEXUS",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis --publish never"
+    "dist": "electron-builder --win nsis --publish never",
+    "test": "node --test tests/policy.test.js",
+    "smoke": "electron . --smoke-test"
   },
   "devDependencies": {
-    "electron": "^35.0.0",
-    "electron-builder": "^26.0.12"
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
   },
   "build": {
     "appId": "com.nexus.browser",
@@ -33,6 +35,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
-    }
+    },
+    "artifactName": "NEXUS-Browser-Setup-${version}-${arch}.${ext}"
   }
 }
