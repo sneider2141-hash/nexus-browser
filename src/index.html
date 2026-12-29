@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self';">
+  <title>NEXUS Browser</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="chrome">
+    <div class="brand"><span class="logo">N</span><span>NEXUS</span><span class="sub">BROWSER</span></div>
+    <div class="controls">
+      <button id="back" title="Atrás" aria-label="Atrás">←</button>
+      <button id="forward" title="Adelante" aria-label="Adelante">→</button>
+      <button id="reload" title="Recargar" aria-label="Recargar">↻</button>
+      <button id="home" title="Inicio" aria-label="Inicio">⌂</button>
+      <form id="addressForm"><span class="lock">◈</span><input id="address" autocomplete="off" spellcheck="false" placeholder="Buscar en Internet o escribir una dirección"><button class="go" type="submit">Ir</button></form>
+      <button id="newTab" class="new" title="Nueva pestaña">＋</button>
+    </div>
+    <div class="status"><span class="dot"></span><span id="statusText">Listo</span></div>
+  </header>
+  <script src="renderer.js"></script>
+</body>
+</html>
